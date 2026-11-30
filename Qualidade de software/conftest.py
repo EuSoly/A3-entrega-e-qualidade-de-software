@@ -24,6 +24,12 @@ def driver():
     navegador.quit()         
 
 
+# muda o título do relatório html (optionalhook pra não dar erro se rodar sem o pytest-html)
+@pytest.hookimpl(optionalhook=True)
+def pytest_html_report_title(report):
+    report.title = "Relatório de execução - Testes automatizados KaBuM (A3)"
+
+
 @pytest.hookimpl(wrapper=True)
 def pytest_runtest_makereport(item, call):
     relatorio = yield

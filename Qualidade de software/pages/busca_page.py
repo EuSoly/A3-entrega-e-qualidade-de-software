@@ -19,7 +19,14 @@ class Pagina_inicial:
 
     def acessar_navegador(self):
         self.driver.get(self.url)
-        
+
+    def barra_visivel(self):
+        try:
+            barra = self.wait.until(EC.visibility_of_element_located((By.ID, 'inputBusca')))
+            return barra.is_displayed()
+        except TimeoutException:
+            return False
+
 
 
     def Pesquisar(self,produto):
@@ -65,6 +72,7 @@ class Pagina_inicial:
             for card in num_cards:
                 dados = self.extrair(card)
                 dados.update(separar(dados['titulo']))
+                dados['pagina'] = paginar + 1
                 anuncios.append(dados)
            
             if paginar + 1 == max_paginas or not self.proxima_pagina(proximo, num_cards[0]):
@@ -89,6 +97,8 @@ class Pagina_inicial:
         "titulo": card.find_element(By.CSS_SELECTOR, "span.line-clamp-2").text,
         "preco": " ".join(p.text for p in partes_preco),
         "link": card.get_attribute("href"),
+        # os pagos aparecem no topo da 1ª página com a etiqueta "Patrocinado"
+        "patrocinado": "patrocinado" in card.text.lower(),
         }
 
         

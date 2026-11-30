@@ -12,6 +12,7 @@ def test_ct_001(driver):
     pagina.acessar_navegador()
 
     assert driver.current_url.startswith(pagina.url)
+    assert pagina.barra_visivel()
 
 
 

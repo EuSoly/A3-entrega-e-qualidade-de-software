@@ -8,7 +8,4 @@ from pages.busca_page import Pagina_inicial
 
 def test_ct_004(driver):
     pagina = Pagina_inicial(driver)
-
-    # Caso negativo: com o campo de busca vazio, o botão de pesquisa fica
-    # desabilitado e a busca não pode ser realizada.
     assert pagina.busca_vazia_bloqueada()

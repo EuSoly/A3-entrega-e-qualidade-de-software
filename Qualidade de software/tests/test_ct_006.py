@@ -10,10 +10,7 @@ def test_ct_006(driver):
     pagina = Pagina_inicial(driver)
     pagina.Pesquisar("mouse")
     anuncios = pagina.Listar(1)
-
     assert len(anuncios) > 0
-
-    # RF-03: todo anúncio coletado deve ter nome (título) e preço preenchidos.
     for a in anuncios:
         assert a["titulo"].strip()
         assert a["preco"].strip()
