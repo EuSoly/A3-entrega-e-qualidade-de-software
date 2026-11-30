@@ -1,6 +1,7 @@
 import re
 marcas = ["Kingston", "Corsair", "XPG", "Adata", "Husky", "Rise Mode",
-          "Crucial", "HyperX", "PCYes", "Hiksemi", "Keepdata","Clanm", "Spectrum", "Best Memory", "Dale7", "Macrovip", "Patriot", "Sgmax", "Synex", "Hikvision"]
+          "Crucial", "HyperX", "PCYes", "Hiksemi", "Keepdata","Clanm", "Spectrum", "Best Memory", "Dale7", "Macrovip", "Patriot", "Sgmax", "Synex", "Hikvision",
+          "Alphec", "Squad", "Knup", "Puskill", "Lexar"]
 
 def separar(titulo):
     return {
