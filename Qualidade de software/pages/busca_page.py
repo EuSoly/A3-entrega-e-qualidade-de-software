@@ -27,6 +27,18 @@ class Pagina_inicial:
         except TimeoutException:
             return False
 
+    def sugestoes_busca(self, termo):
+        # Autocomplete: ao digitar um termo na barra, o KaBuM exibe um painel
+        # de sugestões. Devolve a lista de textos das sugestões exibidas.
+        self.acessar_navegador()
+        barra = self.wait.until(EC.element_to_be_clickable((By.ID, 'inputBusca')))
+        barra.send_keys(termo)
+        self.wait.until(EC.presence_of_element_located(
+            (By.CSS_SELECTOR, '[data-testid="searchbar-dropdown-link"]')))
+        itens = self.driver.find_elements(
+            By.CSS_SELECTOR, '[data-testid="searchbar-dropdown-link"]')
+        return [i.text.strip() for i in itens if i.text.strip()]
+
 
 
     def Pesquisar(self,produto):
