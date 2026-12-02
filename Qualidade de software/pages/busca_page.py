@@ -33,11 +33,13 @@ class Pagina_inicial:
         self.acessar_navegador()
         barra = self.wait.until(EC.element_to_be_clickable((By.ID, 'inputBusca')))
         barra.send_keys(termo)
-        self.wait.until(EC.presence_of_element_located(
+        # os itens do autocomplete surgem progressivamente; esperar todos
+        # ficarem VISÍVEIS (e não só presentes no DOM) garante a lista
+        # completa e deixa o painel pronto para o print de evidência
+        itens = self.wait.until(EC.visibility_of_all_elements_located(
             (By.CSS_SELECTOR, '[data-testid="searchbar-dropdown-link"]')))
-        itens = self.driver.find_elements(
-            By.CSS_SELECTOR, '[data-testid="searchbar-dropdown-link"]')
-        return [i.text.strip() for i in itens if i.text.strip()]
+        textos = [(i.get_attribute("textContent") or "").strip() for i in itens]
+        return [t for t in textos if t]
 
 
 
